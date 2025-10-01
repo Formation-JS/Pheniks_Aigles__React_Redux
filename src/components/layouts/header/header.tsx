@@ -15,7 +15,7 @@ export default function Header() {
       <span>React / Redux</span>
       <ul>
         {navLinks.map(link => (
-          <li>
+          <li key={link.href}>
             <NavLink to={link.href} className={({isActive}) => isActive ? style['link-act'] : style['link-def']} >
               {link.name}
             </NavLink>
