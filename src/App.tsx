@@ -1,13 +1,21 @@
+import { Route, Routes } from 'react-router';
 import './App.css'
-import Counter from './components/ui/counter/counter';
+import HomePage from './pages/home.page';
+import AboutPage from './pages/about.page';
+import MessagePage from './pages/message.page';
+import Header from './components/layouts/header/header';
 
 function App() {
 
   return (
     <>
+      <Header />
       <main>
-      <h1>React / Redux</h1>
-      <Counter />
+        <Routes>
+          <Route index element={<HomePage />} />
+          <Route path='about' element={<AboutPage />} />
+          <Route path='message' element={<MessagePage />} />
+        </Routes>
       </main>
     </>
   )

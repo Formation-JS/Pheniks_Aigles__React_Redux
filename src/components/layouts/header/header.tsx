@@ -1,0 +1,32 @@
+import { NavLink } from 'react-router';
+import style from './header.module.css'
+
+type MyLink = {
+  href: string;
+  name: string;
+  icon: string;
+};
+
+const navLinks: MyLink[] = [
+  { href: '/', name: 'Accueil', icon: '🏠' },
+  { href: '/about', name: 'About', icon: '🧓' },
+  { href: '/message', name: 'Message', icon: '📜' }
+];
+
+export default function Header() {
+
+  return (
+    <header>
+      <span>React / Redux</span>
+      <ul>
+        {navLinks.map(link => (
+          <li>
+            <NavLink to={link.href} className={({isActive}) => isActive ? style['link-act'] : style['link-def']} >
+              {link.name}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </header>
+  );
+}
