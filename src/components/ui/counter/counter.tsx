@@ -1,15 +1,16 @@
 import { useCallback, useState } from 'react';
+import style from './counter.module.css';
 
 // Typage des props du composant
 type CounterProps = {
-  step?: number
+  step?: number;
 };
 
 // Constante utilitaire pour le composant
 const INITIAL_COUNT = 0;
 
 // Exemple d'un composant avec props et state
-export default function Counter({ step = 1 } : CounterProps) {
+export default function Counter({ step = 1 }: CounterProps) {
 
   // State du composant
   const [count, setCount] = useState(INITIAL_COUNT);
@@ -21,20 +22,22 @@ export default function Counter({ step = 1 } : CounterProps) {
 
   const handleIncr = useCallback(() => {
     // Modification du state depuis une valeur précédente
-    setCount(prevCount => prevCount + step)
-  }, [step])
+    setCount(prevCount => prevCount + step);
+  }, [step]);
 
   const handleReset = useCallback(() => {
     // Modification du state avec une valeur absolu
     setCount(INITIAL_COUNT);
-  }, [])
+  }, []);
 
   // Rendu du composant
   return (
-    <div>
+    <div className={style['counter']}>
       <p>Compteur : {count}</p>
-      <button onClick={handleIncr}>+ {step}</button>
-      <button onClick={handleReset}>Reset</button>
+      <div className={style['btn-action']}>
+        <button onClick={handleIncr}>+ {step}</button>
+        <button onClick={handleReset}>Reset</button>
+      </div>
     </div>
-  )
+  );
 }

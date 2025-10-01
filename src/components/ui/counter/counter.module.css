@@ -1,0 +1,11 @@
+.counter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2ch;
+
+  .btn-action {
+    display: flex;
+    flex-direction: row;
+    gap: 0.2ch;
+  }
+}

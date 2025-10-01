@@ -5,9 +5,10 @@ function App() {
 
   return (
     <>
+      <main>
       <h1>React / Redux</h1>
       <Counter />
-      <Counter step={99} />
+      </main>
     </>
   )
 }

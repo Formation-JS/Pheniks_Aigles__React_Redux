@@ -1,0 +1,14 @@
+* {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-decoration: none;
+}
+
+main {
+  padding: 1ch;
+}
+
+button {
+  padding: 0.2ch 0.5ch;
+}
