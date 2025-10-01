@@ -1,11 +1,6 @@
 import { NavLink } from 'react-router';
 import style from './header.module.css'
-
-type MyLink = {
-  href: string;
-  name: string;
-  icon: string;
-};
+import type { MyLink } from '../../../shared/types/header';
 
 const navLinks: MyLink[] = [
   { href: '/', name: 'Accueil', icon: '🏠' },
